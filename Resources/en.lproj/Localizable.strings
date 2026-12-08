@@ -80,6 +80,8 @@
 "settings.server_url.not_set" = "Not set";
 "settings.section.appearance" = "Appearance";
 "settings.show_account_icons.label" = "Show Account Icons";
+"settings.group_codes.label" = "Group Codes";
+"settings.group_codes.footer" = "Display codes in groups of three digits, for example 123 456.";
 "settings.section.about" = "About";
 "settings.app_version.label" = "App Version";
 "settings.app_version.unknown" = "Unknown";

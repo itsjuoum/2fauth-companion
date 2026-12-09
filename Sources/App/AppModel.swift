@@ -78,6 +78,7 @@ final class AppModel: ObservableObject {
     @Published var autoLockTimeoutSeconds: Int
     @Published var lastSuccessfulSyncAt: Date?
     @Published var showsAccountIcons: Bool
+    @Published var groupsOTPCodes: Bool
     @Published var currentTime: Date = .init()
 
     private var timerCancellable: AnyCancellable?
@@ -127,6 +128,7 @@ final class AppModel: ObservableObject {
         self.autoLockTimeoutSeconds = configStore.autoLockTimeoutSeconds
         self.lastSuccessfulSyncAt = configStore.lastSuccessfulSyncAt
         self.showsAccountIcons = configStore.showsAccountIcons
+        self.groupsOTPCodes = configStore.groupsOTPCodes
     }
 
     func bootstrap() async {
@@ -383,6 +385,11 @@ final class AppModel: ObservableObject {
     func updateShowsAccountIcons(_ showsAccountIcons: Bool) {
         self.showsAccountIcons = showsAccountIcons
         configStore.showsAccountIcons = showsAccountIcons
+    }
+
+    func updateGroupsOTPCodes(_ groupsOTPCodes: Bool) {
+        self.groupsOTPCodes = groupsOTPCodes
+        configStore.groupsOTPCodes = groupsOTPCodes
     }
 
     func handleScenePhaseChange(_ phase: ScenePhase) {

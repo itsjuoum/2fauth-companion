@@ -557,6 +557,18 @@ final class AppModelStateMachineTests: XCTestCase {
         XCTAssertTrue(configStore.showsAccountIcons)
     }
 
+    func testGroupOTPCodesLoadsAndPersistsPreference() throws {
+        let configStore = makeTestConfigStore(testName: #function)
+        configStore.groupsOTPCodes = true
+        let setup = try makeSUT(testName: #function, configStore: configStore)
+        XCTAssertTrue(setup.appModel.groupsOTPCodes)
+
+        setup.appModel.updateGroupsOTPCodes(false)
+
+        XCTAssertFalse(setup.appModel.groupsOTPCodes)
+        XCTAssertFalse(configStore.groupsOTPCodes)
+    }
+
     func testBootstrapWithSessionConfigurationStartsLocked() async throws {
         let setup = try makeSUT(testName: #function)
         setup.configStore.baseURLString = "https://example.com"
